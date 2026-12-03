@@ -1,2 +1,5 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Finales de línea LF en todos los sistemas: los archivos corren dentro de contenedores Linux
+# (Dockerfile, nginx.conf, .env), y un clon en Windows con CRLF podría romperlos.
+* text=auto eol=lf
+*.xlsx binary
+*.png binary
