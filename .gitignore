@@ -1,0 +1,28 @@
+# Secretos
+.env
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Node
+node_modules/
+dist/
+
+# Editor / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Material del curso (letra, diapositivas). El dataset se versiona en backend/data/
+references/
+
+# Documentación de trabajo (se entrega como PDF)
+docs/
+
+# Config local del coding agent (las skills en .claude/skills SÍ se versionan)
+.claude/settings.local.json

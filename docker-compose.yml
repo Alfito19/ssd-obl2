@@ -1,0 +1,41 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-mercanova}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mercanova}
+      POSTGRES_DB: ${POSTGRES_DB:-mercanova}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    # Sin puerto publicado: evita choques con un Postgres local. Acceso: docker compose exec db psql -U mercanova
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-mercanova}"]
+      interval: 3s
+      retries: 20
+
+  backend:
+    build:
+      context: ./backend
+      args:
+        WHISPER_MODEL: ${WHISPER_MODEL:-base}
+    # Opcional: sin .env la app levanta igual (el asistente avisa que no está disponible)
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-mercanova}:${POSTGRES_PASSWORD:-mercanova}@db:5432/${POSTGRES_DB:-mercanova}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  pgdata:

@@ -1,0 +1,19 @@
+fastapi>=0.115
+uvicorn[standard]>=0.32
+pydantic-settings>=2.6
+
+# Datos
+sqlalchemy>=2.0.36
+psycopg[binary]>=3.2
+pgvector>=0.3
+openpyxl>=3.1
+
+# IA
+google-genai>=1.0
+faster-whisper>=1.1
+av>=14,<19  # PyAV 19 rompe faster-whisper 1.2.1 (kwarg metadata_errors eliminado)
+python-multipart>=0.0.12  # upload de audio
+
+# Tests
+pytest>=8.3
+httpx>=0.27
