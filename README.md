@@ -49,3 +49,6 @@ docker compose down -v && docker compose up --build
 ```
 
 Reglas del proyecto para coding agents: [AGENTS.md](AGENTS.md). Skills: [.claude/skills/](.claude/skills/).
+
+## Documentación formal de la entrega del Obligatorio 2 - IA de Juan Barberousse (295419) y Alfonso Saizar (306859)
+[Obligatorio 2 Barberousse - Saizar.pdf](https://github.com/user-attachments/files/36000867/Obligatorio.2.Barberousse.-.Saizar.pdf)
